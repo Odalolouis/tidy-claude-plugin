@@ -16,7 +16,8 @@ floor and ceiling takeoffs, and draft proposals from a bid's budget.
 In Claude Code:
 
 ```
-/plugin install tidy-bid-management --marketplace odalolouis/tidy-claude-plugin
+/plugin marketplace add odalolouis/tidy-claude-plugin
+/plugin install tidy-bid-management@tidy
 ```
 
 In Claude on the web, desktop or Cowork, add it from the plugin directory.
@@ -29,7 +30,11 @@ In Claude on the web, desktop or Cowork, add it from the plugin directory.
   your organization only, with your organization's Agent Settings applied.
 - **Three skills**:
   - `upload-itb-package`: find or create the bid, link the client, upload the files and
-    make them searchable.
+    make them searchable. Where Claude can run shell commands (Claude Code, or Cowork running
+    locally), large files skip the connector: the connector hands out a one-time signed upload
+    link to Tidy's own file storage, and Claude runs one `curl` `PUT` of the local file to that
+    link. Elsewhere, files up to 8 MB go through the connector and larger ones are dragged onto
+    the bid in Tidy.
   - `run-floor-takeoff`: set up the discipline's workspace, read a sheet, confirm its scale
     and trace rooms and areas as proposals for review.
   - `draft-proposal-from-budget`: turn a priced budget into proposal line items, left as a
@@ -51,7 +56,9 @@ In Claude on the web, desktop or Cowork, add it from the plugin directory.
 
 ## Where your data goes
 
-Tidy stores your organization's data in its own Supabase database and file storage. The
+Tidy stores your organization's data in its own Supabase database and file storage. The one
+call that goes anywhere other than the connector is that signed upload, and it goes to the
+same Tidy file storage. The
 connector runs on Tidy's servers operated by automatedconstruction.io. When a tool reads or
 summarizes a document, its text is sent to an AI model provider through OpenRouter. Email
 automations (follow-ups, reports, notifications) run on Tidy's n8n automation server and

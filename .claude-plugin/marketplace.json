@@ -1,0 +1,17 @@
+{
+  "name": "tidy",
+  "owner": {
+    "name": "automatedconstruction.io",
+    "email": "odalo@automatedconstruction.io"
+  },
+  "metadata": {
+    "description": "Tidy's plugins for Claude: bid management for construction subcontractors."
+  },
+  "plugins": [
+    {
+      "name": "tidy-bid-management",
+      "source": "./",
+      "description": "Run a construction subcontractor's bid pipeline in Tidy from Claude: find and create bids, upload ITB packages, read drawings and specs, run floor and ceiling takeoffs, and draft proposals from a bid's budget."
+    }
+  ]
+}

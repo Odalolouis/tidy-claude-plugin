@@ -7,33 +7,26 @@ floor and ceiling takeoffs, and draft proposals from a bid's budget.
 
 ## What you need
 
-- A Tidy account at [tidy.automatedconstruction.io](https://tidy.automatedconstruction.io).
-  You can sign up there; a new account creates a new organization.
+- A Tidy account. You can [sign up for Tidy](https://tidy.automatedconstruction.io); a new
+  account creates a new organization.
 - Claude Code, Cowork or Claude on the web or desktop.
 
-## Install
+## Get it
 
-In Claude Code:
-
-```
-/plugin marketplace add odalolouis/tidy-claude-plugin
-/plugin install tidy-bid-management@tidy
-```
-
-In Claude on the web, desktop or Cowork, add it from the plugin directory.
+Add Tidy Bid Management from the plugin directory in Claude Code, Claude on the web or
+desktop, or Cowork.
 
 ## What is included
 
-- **The `tidy` connector**, a remote MCP server at
-  `https://services.automatedconstruction.io/mcp`. The first time Claude uses it you sign in
+- **The `tidy` connector**, a remote MCP server run by Tidy. The first time Claude uses it you sign in
   to Tidy and click Allow on Tidy's own consent page. Every tool then runs as you, inside
   your organization only, with your organization's Agent Settings applied.
 - **Three skills**:
   - `upload-itb-package`: find or create the bid, link the client, upload the files and
-    make them searchable. Where Claude can run shell commands (Claude Code, or Cowork running
-    locally), large files skip the connector: the connector hands out a one-time signed upload
-    link to Tidy's own file storage, and Claude runs one `curl` `PUT` of the local file to that
-    link. Elsewhere, files up to 8 MB go through the connector and larger ones are dragged onto
+    make them searchable. Where Claude can work with files on your computer (Claude Code, or
+    Cowork running locally), large files skip the connector: the connector hands out a one-time
+    signed upload link to Tidy's own file storage, and Claude sends the local file straight to
+    that link. Elsewhere, files up to 8 MB go through the connector and larger ones are dragged onto
     the bid in Tidy.
   - `run-floor-takeoff`: set up the discipline's workspace, read a sheet, confirm its scale
     and trace rooms and areas as proposals for review.
@@ -46,7 +39,7 @@ In Claude on the web, desktop or Cowork, add it from the plugin directory.
   running them, and tools that archive, delete, clear or overwrite are marked destructive.
 - Tools run on Tidy's servers, so no Tidy tab needs to be open, and changes show live in any
   Tidy tab you do have open. An admin can choose to run some actions in the user's own Tidy tab
-  instead; those tools' descriptions then start `[Runs in your open Tidy tab]`.
+  instead; those tools' descriptions then say so at the start.
 - Tools that email people outside your company (sending a proposal, an RFQ, an RFI, a follow-up)
   can show you the exact emails first, and send only after you approve.
 - Agent takeoff shapes land as dashed proposals. They count as measured work only after a person
@@ -58,9 +51,8 @@ In Claude on the web, desktop or Cowork, add it from the plugin directory.
 
 Tidy stores your organization's data in its own Supabase database and file storage. The one
 call that goes anywhere other than the connector is that signed upload, and it goes to the
-same Tidy file storage. The
-connector runs on Tidy's servers operated by automatedconstruction.io. When a tool reads or
-summarizes a document, its text is sent to an AI model provider through OpenRouter. Email
+same Tidy file storage. The connector runs on Tidy's servers, operated by Automated
+Construction. When a tool reads or summarizes a document, its text is sent to an AI model provider through OpenRouter. Email
 automations (follow-ups, reports, notifications) run on Tidy's n8n automation server and
 send from Tidy's mailbox. Tool calls may be traced in LangSmith for debugging when Tidy has
 tracing turned on, and error reports are scrubbed of personal data before they go to Tidy's
@@ -69,10 +61,10 @@ of your conversation. Full details: [Privacy Policy](https://tidytakeoff.com/pri
 
 ## Removing it
 
-Uninstall the plugin or remove the connector in Claude to end access. You can also sign the
+Remove the plugin or the connector in Claude to end access. You can also sign the
 connection out in Tidy under Settings, Signed-in devices.
 
 ## Support
 
 Email [odalo@automatedconstruction.io](mailto:odalo@automatedconstruction.io) or visit
-[tidytakeoff.com/docs](https://tidytakeoff.com/docs).
+[Tidy's docs](https://tidytakeoff.com/docs).

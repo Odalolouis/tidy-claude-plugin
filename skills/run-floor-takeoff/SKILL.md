@@ -21,11 +21,12 @@ user on the approval prompt. Never put a tool name in it.
 
 ## Check first
 
-1. `mcp_whoami`: `enabled_plugins["agentic-takeoff"]` must be true. If it is false, say so and
+1. `mcp_whoami`: the `agentic-takeoff` entry in `enabled_plugins` must be true. If it is false, say so and
    stop.
 2. Find the bid with `search_bids`. If the drawing is not on the bid yet, use the
-   `upload-itb-package` skill first. If the user pasted a Tidy agent token (`tidy:WSP-…`,
-   `SHT-…`), call `resolve_agent_token` with it first: it returns the bid, workspace and sheet.
+   `upload-itb-package` skill first. If the user pasted a Tidy agent token (a short code that
+   starts with WSP- or SHT-), call `resolve_agent_token` with it first: it returns the bid,
+   workspace and sheet.
 
 ## Sequence
 
@@ -34,8 +35,8 @@ user on the approval prompt. Never put a tool name in it.
      the editable one that holds the sheet. Ask the user if several fit.
    - None fits: make one workspace per discipline. A floor or ceiling takeoff needs the
      architectural sheets, so read the drawing's disciplines with `list_pdf_sheets`, then
-     `create_workspace(bid_id, name="Architectural", file_ids=[], summary)` and
-     `edit_workspace_sheets(workspace_id, add_sheets={file_id, sheets: ["A-*"]})`. A PDF that
+     `create_workspace` named Architectural with no files, then `edit_workspace_sheets` adding
+     that file's architectural sheets (A-101, A-102 and so on). A PDF that
      holds only architectural sheets can go in whole as `file_ids`. When the result says
      `created: false`, the user picked an existing workspace: use its `workspace_id`.
    - `open_workspace(workspace_id, sheet, summary)` makes it this conversation's workspace.

@@ -2,14 +2,12 @@
   "name": "tidy-bid-management",
   "displayName": "Tidy Bid Management",
   "description": "Run a construction subcontractor's bid pipeline in Tidy from Claude: find and create bids, upload ITB packages, read drawings and specs, run floor and ceiling takeoffs, and draft proposals from a bid's budget.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "author": {
-    "name": "automatedconstruction.io",
-    "email": "odalo@automatedconstruction.io",
+    "name": "Automated Construction",
     "url": "https://automatedconstruction.io"
   },
   "homepage": "https://tidytakeoff.com",
-  "repository": "https://github.com/odalolouis/tidy-claude-plugin",
   "license": "MIT",
   "keywords": [
     "construction",

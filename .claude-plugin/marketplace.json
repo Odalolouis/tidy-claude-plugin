@@ -1,8 +1,7 @@
 {
   "name": "tidy",
   "owner": {
-    "name": "automatedconstruction.io",
-    "email": "odalo@automatedconstruction.io"
+    "name": "Automated Construction"
   },
   "metadata": {
     "description": "Tidy's plugins for Claude: bid management for construction subcontractors."
